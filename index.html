@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorting Visualizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Sorting Lab</p>
+        <h1>Watch every swap, compare every step.</h1>
+        <p class="hero-text">
+          Explore Bubble, Selection, and Insertion Sort with step controls, speed tuning, and a live complexity guide.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Algorithms</span>
+          <strong id="algorithm-count">5</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Current Step</span>
+          <strong id="step-count">0 / 0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Array Size</span>
+          <strong id="array-size-label">24</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel controls-panel">
+        <div class="control-group">
+          <label for="algorithm-select">Algorithm</label>
+          <select id="algorithm-select"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="array-size">Array Size</label>
+          <div class="range-wrap">
+            <input id="array-size" type="range" min="8" max="40" value="24">
+            <span id="array-size-value">24</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="speed-control">Animation Speed</label>
+          <div class="range-wrap">
+            <input id="speed-control" type="range" min="1" max="100" value="45">
+            <span id="speed-value">1.5x</span>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="shuffle-btn" class="secondary-btn">Shuffle</button>
+          <button id="play-btn" class="primary-btn">Play</button>
+          <button id="pause-btn" class="secondary-btn">Pause</button>
+        </div>
+
+        <div class="button-row compact">
+          <button id="prev-btn" class="icon-btn">Previous Step</button>
+          <button id="next-btn" class="icon-btn">Next Step</button>
+        </div>
+      </div>
+
+      <div class="panel visual-panel">
+        <div class="visual-header">
+          <div>
+            <p class="section-label">Live Simulation</p>
+            <h2 id="algorithm-title">Bubble Sort</h2>
+          </div>
+          <p id="status-text" class="status-text">Ready to visualize.</p>
+        </div>
+        <div id="bars" class="bars" aria-label="Sorting bars"></div>
+      </div>
+
+      <div class="panel info-panel">
+        <div class="info-card">
+          <p class="section-label">How it Works</p>
+          <h3 id="algorithm-name">Bubble Sort</h3>
+          <p id="algorithm-description"></p>
+        </div>
+        <div class="info-card">
+          <p class="section-label">Complexity</p>
+          <div class="complexity-grid">
+            <div>
+              <span>Best</span>
+              <strong id="best-case"></strong>
+            </div>
+            <div>
+              <span>Average</span>
+              <strong id="average-case"></strong>
+            </div>
+            <div>
+              <span>Worst</span>
+              <strong id="worst-case"></strong>
+            </div>
+            <div>
+              <span>Space</span>
+              <strong id="space-case"></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
